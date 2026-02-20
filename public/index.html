@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cold Email Writer - Sales Outreach Made Easy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #a0a0a0;
+            font-size: 1.1em;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .email-variant {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .email-subject {
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .email-body {
+            white-space: pre-wrap;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ff6b6b;
+            padding: 8px 16px;
+            width: auto;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .pricing {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+        
+        .pricing h3 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .upgrade-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            color: #1a1a2e;
+            margin-top: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .error {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff6b6b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✉️ AI Cold Email Writer</h1>
+            <p class="tagline">Generate High-Converting Sales Emails in Seconds</p>
+        </header>
+        
+        <div id="leadCapture" class="card">
+            <h2 style="margin-bottom: 20px; color: #ff6b6b;">Get Your Free Emails</h2>
+            <label for="userName">Your Name</label>
+            <input type="text" id="userName" placeholder="John Doe" required>
+            
+            <label for="userEmail">Your Email</label>
+            <input type="email" id="userEmail" placeholder="you@example.com" required>
+            
+            <button onclick="captureLead()">Continue →</button>
+        </div>
+        
+        <div id="emailForm" class="card hidden">
+            <label for="targetCompany">Target Company</label>
+            <input type="text" id="targetCompany" placeholder="e.g., Acme Corp" required>
+            
+            <label for="role">Role/Contact Person</label>
+            <input type="text" id="role" placeholder="e.g., VP of Sales, Marketing Director" required>
+            
+            <label for="valueProp">Your Value Proposition</label>
+            <textarea id="valueProp" placeholder="What problem do you solve? What results can you deliver?"></textarea>
+            
+            <button onclick="generateEmails()" id="generateBtn">Generate 3 Email Variants ✨</button>
+        </div>
+        
+        <div id="result" class="card hidden">
+            <h3 style="margin-bottom: 20px; color: #ff6b6b;">Your Cold Email Variants</h3>
+            <div id="emailsOutput"></div>
+            
+            <div class="pricing">
+                <h3>Need More Emails?</h3>
+                <p>Free tier: 1 email generation per day</p>
+                <p>Upgrade to unlimited for just <strong>$4.99/month</strong></p>
+                <button class="upgrade-btn" onclick="window.open('https://buy.stripe.com/test_aEU5mL5MBekg2jue8c', '_blank')">
+                    🚀 Upgrade to Unlimited
+                </button>
+            </div>
+        </div>
+        
+        <div id="error" class="error hidden"></div>
+        
+        <footer>
+            Powered by <strong>Divine Success Flow</strong>
+        </footer>
+    </div>
+    
+    <script>
+        let userEmail = '';
+        let userName = '';
+        
+        async function captureLead() {
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            
+            if (!name || !email) {
+                showError('Please enter your name and email');
+                return;
+            }
+            
+            if (!email.includes('@')) {
+                showError('Please enter a valid email address');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/capture-lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email })
+                });
+                
+                if (response.ok) {
+                    userName = name;
+                    userEmail = email;
+                    document.getElementById('leadCapture').classList.add('hidden');
+                    document.getElementById('emailForm').classList.remove('hidden');
+                } else {
+                    showError('Failed to save your information. Please try again.');
+                }
+            } catch (error) {
+                showError('Network error. Please check your connection.');
+            }
+        }
+        
+        async function generateEmails() {
+            const targetCompany = document.getElementById('targetCompany').value.trim();
+            const role = document.getElementById('role').value.trim();
+            const valueProp = document.getElementById('valueProp').value.trim();
+            
+            if (!targetCompany || !role || !valueProp) {
+                showError('Please fill in all fields');
+                return;
+            }
+            
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = true;
+            btn.textContent = 'Generating... ⏳';
+            
+            try {
+                const response = await fetch('/api/generate-emails', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        targetCompany,
+                        role,
+                        valueProp,
+                        email: userEmail,
+                        isPaid: false
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    displayEmails(data.emails);
+                    document.getElementById('result').classList.remove('hidden');
+                    document.getElementById('emailForm').classList.add('hidden');
+                } else if (response.status === 429) {
+                    showError(data.error);
+                    setTimeout(() => {
+                        window.open(data.upgradeUrl, '_blank');
+                    }, 2000);
+                } else {
+                    showError(data.error || 'Failed to generate emails');
+                }
+            } catch (error) {
+                showError('Network error. Please try again.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generate 3 Email Variants ✨';
+            }
+        }
+        
+        function displayEmails(emails) {
+            const output = document.getElementById('emailsOutput');
+            output.innerHTML = emails.map((email, index) => `
+                <div class="email-variant">
+                    <div class="email-subject">Subject: ${email.subject}</div>
+                    <div class="email-body">${email.body}</div>
+                    <button class="copy-btn" onclick="copyEmail(${index})">📋 Copy Email ${index + 1}</button>
+                </div>
+            `).join('');
+        }
+        
+        function copyEmail(index) {
+            const emails = Array.from(document.querySelectorAll('.email-variant'));
+            const emailDiv = emails[index];
+            const subject = emailDiv.querySelector('.email-subject').textContent;
+            const body = emailDiv.querySelector('.email-body').textContent;
+            const fullEmail = `${subject}\n\n${body}`;
+            
+            navigator.clipboard.writeText(fullEmail).then(() => {
+                const btn = emailDiv.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('hidden');
+            setTimeout(() => {
+                errorDiv.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
